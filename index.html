@@ -106,7 +106,7 @@ legend .num,label.q .num{color:var(--berry);font-family:var(--display);margin-ri
 .chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
 .chip span{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;background:var(--bg)}
 .chip input:checked+span{border-color:var(--berry);background:var(--berry);color:var(--berry-ink)}
-input[type=number],input[type=date],input[type=text],input[type=email],select,textarea{
+input[type=number],input[type=date],input[type=text],input[type=email],input[type=tel],select,textarea{
   width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 14px}
 textarea{min-height:80px;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -302,7 +302,7 @@ footer{padding-block:32px;color:var(--muted);text-align:center;font-size:.9rem}
       <div><label class="q" for="pemail">Parent's email</label><input type="email" id="pemail" placeholder="jordan@example.com"></div>
     </div>
     <div class="row2">
-      <div><label class="q" for="pphone">Parent's phone <span class="hint">for pickup or delivery questions</span></label><input type="tel" id="pphone" placeholder="(555) 123-4567" autocomplete="tel"></div>
+      <div><label class="q" for="pphone">Parent's phone <span class="hint">in case of questions</span></label><input type="tel" id="pphone" placeholder="(555) 123-4567" autocomplete="tel"></div>
     </div>
     <div><label class="q" for="notes">Anything else? <span class="hint">Message on the cake, colors, theme</span></label><textarea id="notes" placeholder="Happy 9th Birthday Maya! Purple frosting please."></textarea></div>
 
