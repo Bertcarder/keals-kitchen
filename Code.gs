@@ -10,7 +10,7 @@
 const NOTIFY_EMAIL = "";
 
 const HEADERS = [
-  "Received", "Status", "Parent name", "Parent email", "Type", "Flavors",
+  "Received", "Status", "Parent name", "Parent email", "Parent phone", "Type", "Flavors",
   "Quantity", "Occasion", "People", "Allergies", "Needed by", "Method",
   "Address", "Notes", "Price quoted"
 ];
@@ -23,9 +23,10 @@ function doPost(e) {
     return ContentService.createTextOutput("missing fields");
   }
 
+  const phone = String(p.phone || "").slice(0, 40);
   const sheet = getOrdersSheet_();
   sheet.appendRow([
-    new Date(), "New", clean(p.name), clean(p.email), clean(p.type), clean(p.flavors),
+    new Date(), "New", clean(p.name), clean(p.email), phone ? "'" + phone : "", clean(p.type), clean(p.flavors),
     clean(p.quantity), clean(p.occasion), clean(p.people), clean(p.allergies),
     clean(p.neededBy), clean(p.method), clean(p.address), clean(p.notes), ""
   ]);
@@ -34,7 +35,8 @@ function doPost(e) {
   const subject = "New Keal's Kitchen order: " + p.type + " for " + (p.occasion || "an order") +
     " (needed " + (p.neededBy || "?") + ")";
   const body =
-    "New order request from " + p.name + " <" + p.email + ">\n\n" +
+    "New order request from " + p.name + " <" + p.email + ">" +
+    (phone ? "\nPhone: " + phone : "") + "\n\n" +
     (p.summary || "") +
     "\n\nReply to this email to send them the price and confirm the date." +
     "\nAll orders: " + SpreadsheetApp.getActiveSpreadsheet().getUrl();
@@ -52,13 +54,20 @@ function getOrdersSheet_() {
     sheet.setFrozenRows(1);
     sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
   }
+  // Sheets made before the phone field existed: add the column next to Parent email.
+  const header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  const emailCol = header.indexOf("Parent email") + 1;
+  if (header.indexOf("Parent phone") === -1 && emailCol > 0) {
+    sheet.insertColumnAfter(emailCol);
+    sheet.getRange(1, emailCol + 1).setValue("Parent phone").setFontWeight("bold");
+  }
   return sheet;
 }
 
 // Run this once from the editor to approve permissions and send yourself a test email.
 function testOrder() {
   doPost({ parameter: {
-    name: "Test Parent", email: Session.getEffectiveUser().getEmail(), type: "Cookies",
+    name: "Test Parent", email: Session.getEffectiveUser().getEmail(), phone: "(555) 123-4567", type: "Cookies",
     flavors: "Chocolate", quantity: "2 dozens", occasion: "Birthday", people: "20",
     allergies: "None", neededBy: "2026-12-01", method: "Pickup", address: "", notes: "Test order",
     summary: "1) Type: Cookies (Chocolate)\n2) Quantity: 2 dozens\n(test order)"

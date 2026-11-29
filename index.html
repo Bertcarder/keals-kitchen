@@ -301,6 +301,9 @@ footer{padding-block:32px;color:var(--muted);text-align:center;font-size:.9rem}
       <div><label class="q" for="pname">Parent's name</label><input type="text" id="pname" placeholder="Jordan Smith"></div>
       <div><label class="q" for="pemail">Parent's email</label><input type="email" id="pemail" placeholder="jordan@example.com"></div>
     </div>
+    <div class="row2">
+      <div><label class="q" for="pphone">Parent's phone <span class="hint">for pickup or delivery questions</span></label><input type="tel" id="pphone" placeholder="(555) 123-4567" autocomplete="tel"></div>
+    </div>
     <div><label class="q" for="notes">Anything else? <span class="hint">Message on the cake, colors, theme</span></label><textarea id="notes" placeholder="Happy 9th Birthday Maya! Purple frosting please."></textarea></div>
 
     <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
@@ -377,7 +380,7 @@ const ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbwxiT0ezhNdvqrsu
     const d=$("date").value?new Date($("date").value+"T12:00").toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}):"—";
     return {t,q,flav,al,del,d,
       unit:UNIT[t][q===1?0:1],occ:$("occasion").value,people:+$("people").value||0,
-      addr:$("address").value.trim(),name:$("pname").value.trim(),email:$("pemail").value.trim(),notes:$("notes").value.trim()};
+      addr:$("address").value.trim(),name:$("pname").value.trim(),email:$("pemail").value.trim(),phone:$("pphone").value.trim(),notes:$("notes").value.trim()};
   }
   function render(){
     const o=data();
@@ -403,6 +406,7 @@ const ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbwxiT0ezhNdvqrsu
     if(!$("date").value||$("date").value<$("date").min)errs.push("choose a date at least 3 days away");
     if(o.del==="Delivery"&&!o.addr)errs.push("add a delivery address");
     if(!o.name||!/.+@.+\..+/.test(o.email))errs.push("add a parent's name and email");
+    if(o.phone.replace(/\D/g,"").length<10)errs.push("add a parent's phone number");
     if(errs.length){$("err").textContent="Almost there! Please "+errs.join(", ")+".";$("err").hidden=false;return}
     $("err").hidden=true;
     if($("website").value)return; // spam bot
@@ -419,7 +423,7 @@ Notes: ${o.notes||"none"}`;
     const btn=$("sendBtn");btn.disabled=true;btn.textContent="Sending...";
     const body=new URLSearchParams({type:o.t,flavors:o.flav.join(", "),quantity:o.q+" "+o.unit,occasion:o.occ,
       people:String(o.people),allergies:o.al.join(", "),neededBy:$("date").value,method:o.del,address:o.addr,
-      name:o.name,email:o.email,notes:o.notes,summary:text});
+      name:o.name,email:o.email,phone:o.phone,notes:o.notes,summary:text});
     fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",body}).then(()=>{
       $("doneText").textContent=text;
       $("ticketLive").hidden=true;$("ticketDone").hidden=false;
