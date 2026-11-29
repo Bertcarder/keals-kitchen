@@ -1,5 +1,4 @@
-# Keal's Kitchen: a static site. Run previews it; Deploy publishes it as a static site.
-modules = ["web", "python-3.11"]
+modules = ["web", "nodejs-20"]
 run = "python3 -m http.server 8080"
 
 [[ports]]
@@ -9,3 +8,6 @@ externalPort = 80
 [deployment]
 deploymentTarget = "static"
 publicDir = "/"
+
+[nix]
+channel = "stable-25_05"
