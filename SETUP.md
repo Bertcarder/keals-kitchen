@@ -32,7 +32,7 @@ It's free and takes about 15 minutes.
 
 ## 4. Put the site online (free)
 
-It lives on Replit at **keals-kitchen.replit.app** (see README.md for how to publish a change).
+It lives on Replit at **kealskitchen.com** (also keals-kitchen.replit.app) (see README.md for how to publish a change).
 Other free options if you ever move it:
 - **Netlify Drop:** go to app.netlify.com/drop and drag this folder onto the page.
 - **GitHub Pages:** push this folder to a GitHub repo, then turn on
